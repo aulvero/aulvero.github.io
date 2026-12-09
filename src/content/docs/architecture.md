@@ -5,7 +5,7 @@ order: 2
 section: Models
 ---
 
-The training code uses a dense decoder-only transformer. The configuration below is a code example, not an announced model.
+The training code uses a dense decoder-only transformer. [Aulvero 1](/models/aulvero-1/) uses the configurations below.
 
 ## Design
 
@@ -24,10 +24,11 @@ The training code uses a dense decoder-only transformer. The configuration below
 ## Configuration
 
 | Configuration | Params | Layers | Width | Q heads | KV heads | FFN | Context |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| kestrel-250m | 252.8M | 26 | 896 | 14 | 2 | 2,304 | 4,096 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| heron-500m (Heron 500M) | 495.5M | 31 | 1,152 | 18 | 6 | 3,072 | 2,048 |
+| kestrel-250m (Kestrel 250M) | 252.8M | 26 | 896 | 14 | 2 | 2,304 | 2,048 |
 
-These values describe the example training configuration. They are not specifications for a released or announced model.
+Other sizes (Wren 50M to Condor 900M) are configured in the training repository but not trained yet.
 
 ## Tokenizer
 

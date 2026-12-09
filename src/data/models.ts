@@ -36,7 +36,7 @@ export interface Model {
   params: number;
   context: number;
   config: { layers: number; hidden: number; heads: number; kvHeads: number; ffn: number };
-  /** Planned pre-training budget in tokens (max_steps x global_batch_tokens). */
+  /** Pre-training tokens: an estimate until the run ends, then the measured count. */
   trainingTokens: number;
   license: string;
   summary: string;
@@ -73,7 +73,7 @@ export const variants: Variant[] = [
     name: "Base",
     summary: "Pre-trained",
     description:
-      "The raw pre-trained model. It continues text rather than following instructions. Use it as the starting point for your own fine-tuning.",
+      "The raw pre-trained model. It continues text rather than following instructions. Use it as the starting point for your own fine-tuning. Its repository ends in -Base.",
     producedBy: "Pre-training on text and code",
   },
   {
@@ -81,10 +81,47 @@ export const variants: Variant[] = [
     name: "Instruct",
     summary: "Follows instructions",
     description:
-      "Fine-tuned from Base to follow instructions and hold a conversation. Most people should start here.",
-    producedBy: "Supervised fine-tuning of Base",
+      "Trained from Base to follow instructions and hold a conversation in English and French. Most people should start here. Its repository has no suffix, for example Heron-1-500M.",
+    producedBy: "Supervised fine-tuning, DPO and GRPO on top of Base",
   },
 ];
 
-// No models have been announced. Add entries here when ready to publish a model card.
-export const models: Model[] = [];
+/** The first generation, trained on Grid'5000 (see /models/aulvero-1/). */
+export const release = {
+  id: "aulvero-1",
+  name: "Aulvero 1",
+  version: "1",
+  /** Grid'5000 reservation, Central European Time. */
+  trainingWindow: "Friday 11 December 2026, 19:00, to Monday 14 December, 09:00 (CET)",
+};
+
+// Order: the main model first. `params` is the nominal size used in names (Heron-1-500M);
+// the exact count is derived from `config` (lib/models.ts: exactParams).
+// trainingTokens is an estimate: pre-training length is set by the time budget, and the
+// real count is published after the run.
+export const models: Model[] = [
+  {
+    id: "heron",
+    name: "Heron",
+    params: 500e6,
+    context: 2048,
+    config: { layers: 31, hidden: 1152, heads: 18, kvHeads: 6, ffn: 3072 },
+    trainingTokens: 30e9,
+    license: "TBA",
+    summary:
+      "Our main small model: a 500M-parameter bilingual (English and French) model for chat, writing help and simple code.",
+    versions: [{ version: "1", released: null, variants: { base: "training", instruct: "training" } }],
+  },
+  {
+    id: "kestrel",
+    name: "Kestrel",
+    params: 250e6,
+    context: 2048,
+    config: { layers: 26, hidden: 896, heads: 14, kvHeads: 2, ffn: 2304 },
+    trainingTokens: 20e9,
+    license: "TBA",
+    summary:
+      "Half the size of Heron, for laptops, CPUs and other hardware with little memory. Bilingual English and French.",
+    versions: [{ version: "1", released: null, variants: { base: "training", instruct: "training" } }],
+  },
+];

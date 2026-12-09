@@ -7,13 +7,13 @@ section: Start here
 
 Aulvero is a GitHub organization working toward **highly capable, small general-purpose language models with a lower memory footprint**.
 
-There are **no models announced or released yet**. Follow [Updates](/updates/) for our direction and future progress.
+Our first release, **[Aulvero 1](/models/aulvero-1/)** (Heron 500M and Kestrel 250M), trains from 11 to 14 December 2026. Weights and results will be published when training is done.
 
 ## About these docs
 
-These pages describe the current training code, data recipes, and example configurations. They are technical references, not specifications for an announced model. Names such as `kestrel-250m` in commands refer to example configurations in the training repository.
+These pages describe the current training code, data recipes, and configurations. Names such as `kestrel-250m` in commands refer to configurations in the training repository.
 
-Model cards will appear on [Models](/models/) when there is a model to announce. Evaluation results will appear on [Comparison](/comparison/) when available.
+Model cards are on [Models](/models/). Evaluation results will appear on [Comparison](/comparison/) when available.
 
 ## Repositories
 

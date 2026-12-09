@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Status from "../../components/Status.astro";
-import { architecture, models, type Model } from "../../data/models";
+import { architecture, models, release, type Model } from "../../data/models";
 import { coreVariants, exactParams, fmtInt, fmtParams, fmtTokens, latest, repoId } from "../../lib/models";
 
 export function getStaticPaths() {
@@ -18,7 +18,7 @@ const specs = [
   ["Layers / hidden size", `${model.config.layers} / ${fmtInt(model.config.hidden)}`],
   ["Attention heads", `${model.config.heads} query / ${model.config.kvHeads} key-value`],
   ["Vocabulary", `${fmtInt(architecture.vocab)} tokens`],
-  ["Training budget (planned)", `${fmtTokens(model.trainingTokens)} tokens`],
+  ["Pre-training (estimated)", `~${fmtTokens(model.trainingTokens)} tokens`],
   ["License", model.license === "TBA" ? "To be announced" : model.license],
 ];
 ---
@@ -29,11 +29,12 @@ const specs = [
       <a class="breadcrumb" href="/models/">Models</a>
       <h1>{model.name} <span class="muted">{fmtParams(model.params)}</span></h1>
       <p>{model.summary}</p>
+      <p class="note">Part of <a href={`/models/${release.id}/`}>{release.name}</a>. <a href={`/models/${release.id}/#training`}>How it is trained</a>.</p>
     </header>
     <section aria-labelledby="specs-title">
       <h2 id="specs-title">Specifications</h2>
       <dl class="specs">{specs.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-      <p class="note">Configuration for {version.version}. Final specifications will be confirmed at release. <a href="/docs/architecture/">Architecture details</a>.</p>
+      <p class="note">Configuration for version {version.version}. The token count is an estimate until training ends. <a href="/docs/architecture/">Architecture details</a>.</p>
     </section>
     <section class="text-section" aria-labelledby="variants-title">
       <h2 id="variants-title">Variants</h2>
@@ -42,6 +43,7 @@ const specs = [
           const status = version.variants[variant.id] ?? "planned";
           return <article class="variant-card">
             <div class="card-heading"><h3>{variant.name}</h3><Status status={status} /></div>
+            <p class="repo-id mono">{repoId(model, variant.id, version.version)}</p>
             <p>{variant.description}</p>
             {status === "released"
               ? <a href={`https://huggingface.co/${repoId(model, variant.id, version.version)}`}>Download on Hugging Face</a>
@@ -50,6 +52,6 @@ const specs = [
         })}
       </div>
     </section>
-    <div class="actions"><a href="/docs/training/">Training guide</a><a href="/comparison/">Comparison</a></div>
+    <div class="actions"><a href={`/models/${release.id}/#training`}>How {release.name} is trained</a><a href="/comparison/">Comparison</a></div>
   </div>
 </Base>

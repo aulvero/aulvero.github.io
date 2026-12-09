@@ -9,7 +9,7 @@ const specs: [string, (model: Model) => string][] = [
   ["Context", (m) => `${fmtInt(m.context)} tokens`],
   ["Layers", (m) => String(m.config.layers)],
   ["Hidden size", (m) => fmtInt(m.config.hidden)],
-  ["Training budget (planned)", (m) => `${fmtTokens(m.trainingTokens)} tokens`],
+  ["Pre-training (estimated)", (m) => `~${fmtTokens(m.trainingTokens)} tokens`],
   ["License", (m) => m.license === "TBA" ? "To be announced" : m.license],
 ];
 ---
@@ -22,7 +22,7 @@ const specs: [string, (model: Model) => string][] = [
     </header>
     {models.length > 0 ? <div class="table-wrap" role="region" aria-label="Model specifications" tabindex="0">
       <table>
-        <caption>Planned model specifications</caption>
+        <caption>Aulvero 1 model specifications</caption>
         <thead><tr><th scope="col">Specification</th>{models.map((m) => <th scope="col"><a href={`/models/${m.id}/`}>{m.name} {fmtParams(m.params)}</a></th>)}</tr></thead>
         <tbody>
           {specs.map(([label, value]) => <tr><th scope="row">{label}</th>{models.map((m) => <td>{value(m)}</td>)}</tr>)}
@@ -33,7 +33,7 @@ const specs: [string, (model: Model) => string][] = [
     </div> : <section class="empty-state"><div class="empty-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="eyebrow">Evidence comes first</p><h2>No results to compare yet.</h2><p>When models and evaluations are ready, this page will bring together quality, memory use, and the conditions behind each result.</p><a class="btn" href="/updates/quality-and-memory/">How we think about evaluation</a></section>}
     <section class="text-section" aria-labelledby="benchmarks-title">
       <h2 id="benchmarks-title">Benchmarks</h2>
-      <p>No evaluation results have been published yet. Benchmark results will be added when available, with the evaluation setup and comparison models.</p>
+      <p>No evaluation results have been published yet. Aulvero 1 trains from December 11 to 14, 2026; its results will be added here with the evaluation setup (lm-evaluation-harness, English and French tasks) and comparison models.</p>
       <a href="/docs/architecture/">Read about the architecture</a>
     </section>
   </div>

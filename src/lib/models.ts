@@ -31,9 +31,10 @@ export function modelStatus(m: Model, version: ModelVersion = latest(m)): Status
 
 export const variantOf = (id: VariantId) => variants.find((v) => v.id === id)!;
 
-/** "Aulvero/Kestrel-250M-Instruct-v1" */
+/** Hugging Face repository: "Aulvero/Heron-1-500M" (Instruct), "Aulvero/Heron-1-500M-Base". */
 export function repoId(m: Model, variant: VariantId, version: string): string {
-  return `${site.name}/${m.name}-${fmtParams(m.params)}-${variantOf(variant).name}-${version}`;
+  const suffix = variant === "instruct" ? "" : `-${variantOf(variant).name}`;
+  return `${site.name}/${m.name}-${version}-${fmtParams(m.params)}${suffix}`;
 }
 
 /** Exact parameter count from the shape; mirrors aulvero.model.estimate_parameters. */

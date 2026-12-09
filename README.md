@@ -4,8 +4,9 @@ The Aulvero website, built with [Astro](https://astro.build) and deployed to Git
 by GitHub Actions on every push to `main`.
 
 Aulvero is a GitHub organization. The site introduces our focus: highly capable small language models with a lower memory footprint.
-There are currently **no announced models**. `/models/` and `/comparison/` show empty states until
-entries are added to the model registry. The homepage presents the mission and latest updates.
+The first release, **Aulvero 1** (Heron 500M and Kestrel 250M), is in training. Its page,
+`src/pages/models/aulvero-1.astro`, explains the lineup and how the models are trained; update its
+estimated token counts and results section when the run ends.
 
 The logo and favicon in `public/` are extracted from page 1 of the supplied
 `Aulvero_logo_variants_full_quality.pdf`. The logo stays in the navigation and footer;
@@ -27,7 +28,8 @@ Node 22+ (see `.nvmrc`).
 
 Everything about the models lives in **`src/data/models.ts`**. Each model's page
 (`/models/<id>/`), the models index and comparison are generated from it.
-The `models` array is intentionally empty. Add a complete `Model` entry when ready; its card and detail page appear automatically.
+Each `Model` entry gets a card and a detail page automatically. Hugging Face names follow
+`Aulvero/<Family>-<version>-<size>` for the chat model and add `-Base` for the base model.
 
 | You want to… | Do this in `src/data/models.ts` |
 |---|---|

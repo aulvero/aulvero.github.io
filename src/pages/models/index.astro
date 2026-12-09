@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Status from "../../components/Status.astro";
-import { models } from "../../data/models";
+import { models, release } from "../../data/models";
 import { fmtInt, fmtParams, modelStatus } from "../../lib/models";
 ---
 
@@ -9,8 +9,9 @@ import { fmtInt, fmtParams, modelStatus } from "../../lib/models";
   <div class="wrap page">
     <header class="page-head">
       <h1>Models</h1>
-      <p>Our future models will live here.</p>
+      <p>Small bilingual (English and French) language models, trained from scratch.</p>
     </header>
+    {models.length > 0 && <a class="release-banner" href={`/models/${release.id}/`}><span class="eyebrow">New release · training December 11–14, 2026</span><strong>{release.name}</strong><span>Two models, Heron and Kestrel, each as a chat model and a base model. See the lineup and how they are trained.</span></a>}
     {models.length === 0 && <section class="empty-state"><div class="empty-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="eyebrow">Still taking shape</p><h2>Good things take research.</h2><p>We have no models to announce yet. We’re working toward highly capable small models with a lower memory footprint.</p><a class="btn" href="/updates/">Follow our progress</a></section>}
     {models.map((model) => (
       <article class="model-card">
