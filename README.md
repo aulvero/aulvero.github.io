@@ -3,14 +3,14 @@
 The Aulvero website, built with [Astro](https://astro.build) and deployed to GitHub Pages
 by GitHub Actions on every push to `main`.
 
-Aulvero is a GitHub organization. The site introduces our focus: highly capable small language models with a lower memory footprint.
+Aulvero builds small English and French language models. The site provides model specifications, training documentation, and project updates.
 The first release, **Aulvero 1** (Heron 500M and Kestrel 250M), is in training. Its page,
 `src/pages/models/aulvero-1.astro`, explains the lineup and how the models are trained; update its
-estimated token counts and results section when the run ends.
+token counts and results manually as needed.
 
 The logo and favicon in `public/` are extracted from page 1 of the supplied
 `Aulvero_logo_variants_full_quality.pdf`. The logo stays in the navigation and footer;
-the homepage memory illustration is an interactive estimate based on parameter count and weight precision. The site uses system fonts, violet accents,
+the homepage highlights the model lineup, training resources, and project notes. The site uses system fonts, violet accents,
 and light/dark themes without external font dependencies.
 
 ## Develop
@@ -73,12 +73,12 @@ announce models or claim measured results.
 
 ```
 src/
-  data/models.ts        model registry (empty until a model is announced)
+  data/models.ts        shared model registry
   content/docs/*.md     documentation pages (/docs)
   content/updates/*.md  news and perspectives (/updates)
   lib/models.ts         formatting + derived values
   layouts/Base.astro    <head>, header, footer
-  components/           Header, Footer, SocialLinks, MemoryStudy, UpdateCard, Status
+  components/           Header, Footer, SocialLinks, UpdateCard, Status
   pages/                index, models/index, models/[id], comparison, updates, docs/[...slug], 404
   styles/global.css     design tokens + all styles (light/dark)
 public/                 favicon, robots.txt

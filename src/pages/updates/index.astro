@@ -7,7 +7,7 @@ const updates = await getUpdates();
 
 <Base title="Updates" description="News, perspectives and progress from Aulvero." active="updates">
   <div class="wrap page updates-page">
-    <header class="page-head"><p class="eyebrow">From Aulvero</p><h1>Updates & ideas.</h1><p>Our direction, our thinking, and what comes next.</p></header>
+    <header class="page-head"><h1>Updates</h1><p>Project news and notes on model development.</p></header>
     <div class="updates-grid">{updates.map((update) => <UpdateCard update={update} />)}</div>
   </div>
 </Base>

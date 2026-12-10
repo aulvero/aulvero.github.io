@@ -1,14 +1,14 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Status from "../../components/Status.astro";
+import TrainingSlideshow from "../../components/TrainingSlideshow.astro";
 import { architecture, models, release, site } from "../../data/models";
 import { exactParams, fmtInt, fmtParams, fmtTokens, latest, repoId } from "../../lib/models";
 
 /*
   Aulvero 1: the release page and the story of how the models are trained.
   Every number below comes from aulvero-train (configs/*.yaml, data/mixes/aulvero-v1.yaml,
-  scripts/build_posttrain_data.py, scripts/g5k/*). Update the "estimated" values and the
-  results section once the run has finished.
+  scripts/build_posttrain_data.py, scripts/g5k/*).
 */
 
 const lineup = models.flatMap((m) => [
@@ -45,7 +45,7 @@ const stages = [
   {
     id: "pretraining",
     name: "Pre-training",
-    time: "~58 hours",
+    time: "58 hours",
     what: "The model reads billions of words of English, French, code and maths and learns to predict the next token. This is where almost all of its knowledge comes from.",
     details: [
       "Both models train at the same time on separate machines: Heron on 16 GPUs, Kestrel on 4.",
@@ -61,14 +61,14 @@ const stages = [
     time: "last 20% of pre-training",
     what: "While the learning rate decays, the data shifts towards the highest-quality sources: more maths, code and Wikipedia, plus conversations. Models learn most from the data they see at the end.",
     details: [
-      "The share of maths goes from 6% to 13%, encyclopedic text from 4% to 7%, and conversations from 0% to 14% (see the table above).",
+      "The share of maths goes from 6% to 13%, encyclopedic text from 4% to 7%, and conversations from 0% to 14% (see the training data table on this page).",
       "The same idea is used in SmolLM2/3, OLMo 2 and MiniCPM.",
     ],
   },
   {
     id: "sft",
     name: "Supervised fine-tuning (SFT)",
-    time: "~50 minutes",
+    time: "50 minutes",
     what: "The model learns to be an assistant by studying example conversations: a question, and a good answer.",
     details: [
       "English conversations from SmolTalk, and French ones from Luth-SFT (native French data and French versions of Tulu 3, OpenHermes and Aya).",
@@ -80,7 +80,7 @@ const stages = [
   {
     id: "dpo",
     name: "Preference optimization (DPO)",
-    time: "~30 minutes",
+    time: "30 minutes",
     what: "The model sees two answers to the same question, one better than the other, and learns to prefer the better one.",
     details: [
       "Helpfulness preferences from UltraFeedback (rated by AI feedback).",
@@ -91,7 +91,7 @@ const stages = [
   {
     id: "grpo",
     name: "Reinforcement learning (GRPO)",
-    time: "~55 minutes",
+    time: "55 minutes",
     what: "The model practises: it answers a problem eight times, a program checks each answer, and the model is pushed towards the answers that were right.",
     details: [
       "Instruction-following tasks with checkable constraints (\"answer in exactly three bullet points\"), from the prompts used for Tulu 3.",
@@ -103,7 +103,7 @@ const stages = [
   {
     id: "evaluation",
     name: "Export and evaluation",
-    time: "~20 minutes",
+    time: "20 minutes",
     what: "Each model is saved in the standard Hugging Face format and tested on public benchmarks.",
     details: [
       `Exported as ${architecture.hfArchitecture} in safetensors, with the tokenizer and chat template, so it loads with the Transformers library without custom code.`,
@@ -133,7 +133,7 @@ const status = latest(models[0]).variants.instruct ?? "planned";
       <p>The first generation of Aulvero models: two small language models, Heron and Kestrel, trained from scratch in English and French. Each one comes as a chat model and as a base model.</p>
       <div class="release-status">
         <Status status={status} />
-        <span>Training runs from {release.trainingWindow}. Weights and results will be published here afterwards.</span>
+        <span>Training runs from {release.trainingWindow}.</span>
       </div>
     </header>
 
@@ -141,6 +141,7 @@ const status = latest(models[0]).variants.instruct ?? "planned";
 
     <section class="text-section" aria-labelledby="lineup-title">
       <h2 id="lineup-title">The models</h2>
+      <p class="note">All models and variants are licensed under the GNU General Public License.</p>
       <p class="section-lede">Four models on Hugging Face, grouped in the <strong>{release.name}</strong> collection. Names follow <span class="mono">Family-Version-Size</span>: the chat model has no suffix, the base model ends in <span class="mono">-Base</span>.</p>
       <div class="table-wrap" role="region" aria-label="Aulvero 1 models" tabindex="0">
         <table>
@@ -157,18 +158,14 @@ const status = latest(models[0]).variants.instruct ?? "planned";
           </tbody>
         </table>
       </div>
-      <p class="note">Links to <a href={site.links.huggingFace}>Hugging Face</a> appear here when the weights are published.</p>
     </section>
 
     <section class="text-section" id="training" aria-labelledby="training-title">
       <h2 id="training-title">How we train them</h2>
       <p class="section-lede">Every model goes through the same pipeline, end to end, in a single 62-hour reservation. The code is open in <a href={site.links.trainingRepo}>aulvero-train</a>.</p>
-      <ol class="pipeline" aria-label="Training stages">
-        {stages.map((s, i) => <li><a href={`#${s.id}`}><span class="mono">{String(i + 1).padStart(2, "0")}</span>{s.name}</a></li>)}
-      </ol>
+      <TrainingSlideshow stages={stages} />
 
       <h3 class="sub-title">The compute</h3>
-      <p>Training runs on <a href="https://www.grid5000.fr">Grid'5000</a>, the French research testbed for distributed computing, on the <span class="mono">larochette</span> cluster in Luxembourg: 5 machines with 4 AMD Instinct MI210 GPUs each (64 GB of memory per GPU), connected by 25 Gb Ethernet with RoCE. The reservation runs over a weekend, from Friday evening to Monday morning: about 1,200 GPU-hours in total.</p>
       <div class="table-wrap" role="region" aria-label="Pre-training setup per model" tabindex="0">
         <table>
           <thead><tr><th scope="col"></th>{models.map((m) => <th scope="col">{m.name} {fmtParams(m.params)}</th>)}</tr></thead>
@@ -178,7 +175,7 @@ const status = latest(models[0]).variants.instruct ?? "planned";
             <tr><th scope="row">Attention heads</th>{models.map((m) => <td>{m.config.heads} query / {m.config.kvHeads} key-value</td>)}</tr>
             <tr><th scope="row">Batch (tokens per step)</th>{models.map((m) => <td>{recipe[m.id].batch}</td>)}</tr>
             <tr><th scope="row">Peak learning rate</th>{models.map((m) => <td>{recipe[m.id].lr}</td>)}</tr>
-            <tr><th scope="row">Tokens seen (estimated)</th>{models.map((m) => <td>~{fmtTokens(m.trainingTokens)} (~{Math.round(m.trainingTokens / m.params)} per parameter)</td>)}</tr>
+            <tr><th scope="row">Tokens seen</th>{models.map((m) => <td>{fmtTokens(m.trainingTokens)} ({Math.round(m.trainingTokens / m.params)} per parameter)</td>)}</tr>
           </tbody>
         </table>
       </div>
@@ -195,26 +192,12 @@ const status = latest(models[0]).variants.instruct ?? "planned";
         </table>
       </div>
 
-      <div class="stages">
-        {stages.map((s, i) => (
-          <article class="stage" id={s.id}>
-            <div class="stage-head"><span class="stage-num mono">{String(i + 1).padStart(2, "0")}</span><h3>{s.name}</h3><span class="stage-time mono">{s.time}</span></div>
-            <p class="stage-what">{s.what}</p>
-            <ul>{s.details.map((d) => <li>{d}</li>)}</ul>
-          </article>
-        ))}
-      </div>
     </section>
 
     <section class="text-section" aria-labelledby="principles-title">
       <h2 id="principles-title">The principles behind the chat models</h2>
       <p class="section-lede">The post-training data is chosen and written against a short constitution, following the public description of Constitutional AI.</p>
       <dl class="principle-list">{principles.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
-    </section>
-
-    <section class="text-section" aria-labelledby="results-title">
-      <h2 id="results-title">Results</h2>
-      <p>Benchmark scores will be published here after the run, for each model, next to comparable open models of the same size.</p>
     </section>
 
     <section class="text-section" aria-labelledby="limits-title">

@@ -36,7 +36,7 @@ export interface Model {
   params: number;
   context: number;
   config: { layers: number; hidden: number; heads: number; kvHeads: number; ffn: number };
-  /** Pre-training tokens: an estimate until the run ends, then the measured count. */
+  /** Pre-training token count, maintained manually. */
   trainingTokens: number;
   license: string;
   summary: string;
@@ -47,7 +47,7 @@ export const site = {
   name: "Aulvero",
   tagline: "More intelligence. Less memory.",
   description:
-    "Aulvero is a GitHub organization working toward capable, small language models with a lower memory footprint. Follow our research, documentation and updates.",
+    "Small English and French language models, trained from scratch. Explore Aulvero’s models, training code, and documentation.",
   links: {
     github: "https://github.com/aulvero",
     trainingRepo: "https://github.com/aulvero/aulvero-train",
@@ -97,8 +97,7 @@ export const release = {
 
 // Order: the main model first. `params` is the nominal size used in names (Heron-1-500M);
 // the exact count is derived from `config` (lib/models.ts: exactParams).
-// trainingTokens is an estimate: pre-training length is set by the time budget, and the
-// real count is published after the run.
+// Update trainingTokens manually as training progresses.
 export const models: Model[] = [
   {
     id: "heron",
@@ -107,7 +106,7 @@ export const models: Model[] = [
     context: 2048,
     config: { layers: 31, hidden: 1152, heads: 18, kvHeads: 6, ffn: 3072 },
     trainingTokens: 30e9,
-    license: "TBA",
+    license: "GNU General Public License",
     summary:
       "Our main small model: a 500M-parameter bilingual (English and French) model for chat, writing help and simple code.",
     versions: [{ version: "1", released: null, variants: { base: "training", instruct: "training" } }],
@@ -119,7 +118,7 @@ export const models: Model[] = [
     context: 2048,
     config: { layers: 26, hidden: 896, heads: 14, kvHeads: 2, ffn: 2304 },
     trainingTokens: 20e9,
-    license: "TBA",
+    license: "GNU General Public License",
     summary:
       "Half the size of Heron, for laptops, CPUs and other hardware with little memory. Bilingual English and French.",
     versions: [{ version: "1", released: null, variants: { base: "training", instruct: "training" } }],

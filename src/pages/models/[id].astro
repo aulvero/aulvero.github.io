@@ -12,14 +12,14 @@ const { model } = Astro.props;
 const version = latest(model);
 const specs = [
   ["Architecture", architecture.type],
-  ["Parameters (estimated)", `${(exactParams(model) / 1e6).toFixed(1)}M`],
+  ["Parameters", `${(exactParams(model) / 1e6).toFixed(1)}M`],
   ["Focus", "General purpose"],
   ["Context", `${fmtInt(model.context)} tokens`],
   ["Layers / hidden size", `${model.config.layers} / ${fmtInt(model.config.hidden)}`],
   ["Attention heads", `${model.config.heads} query / ${model.config.kvHeads} key-value`],
   ["Vocabulary", `${fmtInt(architecture.vocab)} tokens`],
-  ["Pre-training (estimated)", `~${fmtTokens(model.trainingTokens)} tokens`],
-  ["License", model.license === "TBA" ? "To be announced" : model.license],
+  ["Pre-training", `${fmtTokens(model.trainingTokens)} tokens`],
+  ["License", model.license],
 ];
 ---
 
@@ -34,7 +34,7 @@ const specs = [
     <section aria-labelledby="specs-title">
       <h2 id="specs-title">Specifications</h2>
       <dl class="specs">{specs.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-      <p class="note">Configuration for version {version.version}. The token count is an estimate until training ends. <a href="/docs/architecture/">Architecture details</a>.</p>
+      <p class="note">Configuration for version {version.version}. <a href="/docs/architecture/">Architecture details</a>.</p>
     </section>
     <section class="text-section" aria-labelledby="variants-title">
       <h2 id="variants-title">Variants</h2>
@@ -45,9 +45,7 @@ const specs = [
             <div class="card-heading"><h3>{variant.name}</h3><Status status={status} /></div>
             <p class="repo-id mono">{repoId(model, variant.id, version.version)}</p>
             <p>{variant.description}</p>
-            {status === "released"
-              ? <a href={`https://huggingface.co/${repoId(model, variant.id, version.version)}`}>Download on Hugging Face</a>
-              : <p class="note">Weights are not available yet.</p>}
+            {status === "released" && <a href={`https://huggingface.co/${repoId(model, variant.id, version.version)}`}>Download on Hugging Face</a>}
           </article>;
         })}
       </div>

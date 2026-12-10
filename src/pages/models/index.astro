@@ -23,7 +23,7 @@ import { fmtInt, fmtParams, modelStatus } from "../../lib/models";
         <dl class="quick-specs">
           <div><dt>Context</dt><dd>{fmtInt(model.context)} tokens</dd></div>
           <div><dt>Variants</dt><dd>Base & Instruct</dd></div>
-          <div><dt>License</dt><dd>{model.license === "TBA" ? "To be announced" : model.license}</dd></div>
+          <div><dt>License</dt><dd>{model.license}</dd></div>
         </dl>
         <a href={`/models/${model.id}/`}>View specifications and release status</a>
       </article>
