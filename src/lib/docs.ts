@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from "astro:content";
 
 export type Doc = CollectionEntry<"docs">;
 
-export const docHref = (doc: Doc) => (doc.id === "index" ? "/docs/" : `/docs/${doc.id}/`);
+export const docHref = (doc: Doc) => `/docs/${doc.id === "index" ? "introduction" : doc.id}/`;
 
 export async function getDocs(): Promise<Doc[]> {
   return (await getCollection("docs")).sort((a, b) => a.data.order - b.data.order);

@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Status from "../components/Status.astro";
-import UpdateCard from "../components/UpdateCard.astro";
+import PostPreview from "../components/PostPreview.astro";
 import { models, release, site } from "../data/models";
 import { fmtParams, modelStatus } from "../lib/models";
 import { getUpdates } from "../lib/updates";
@@ -38,15 +38,15 @@ const updates = (await getUpdates()).slice(0, 2);
     <section class="home-resources" aria-labelledby="resources-title">
       <h2 id="resources-title">Code & documentation</h2>
       <div class="resource-links">
-        <a href="/docs/"><h3>Training guide <span aria-hidden="true">→</span></h3><p>Set up the code and run the training pipeline.</p></a>
+        <a href="/docs/introduction/"><h3>Training guide <span aria-hidden="true">→</span></h3><p>Set up the code and run the training pipeline.</p></a>
         <a href="/docs/data/"><h3>Training data <span aria-hidden="true">→</span></h3><p>Explore the datasets and how they are prepared.</p></a>
         <a href={site.links.trainingRepo}><h3>Source code <span aria-hidden="true">↗</span></h3><p>Browse aulvero-train on GitHub.</p></a>
       </div>
     </section>
 
     <section class="home-updates" aria-labelledby="updates-title">
-      <div class="section-heading"><h2 id="updates-title">Project notes</h2><a class="text-link" href="/updates/">All updates</a></div>
-      <div class="updates-grid">{updates.map((update) => <UpdateCard update={update} compact />)}</div>
+      <div class="section-heading"><h2 id="updates-title">From the blog</h2><a class="text-link" href="/updates/">All posts</a></div>
+      <div class="updates-grid">{updates.map((update) => <PostPreview title={update.data.title} description={update.data.description} category={update.data.category} date={update.data.date} href={`/updates/${update.id}/`} />)}</div>
     </section>
 
   </div>

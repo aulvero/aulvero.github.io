@@ -1,13 +1,17 @@
 ---
 import Base from "../../layouts/Base.astro";
-import UpdateCard from "../../components/UpdateCard.astro";
+import PostPreview from "../../components/PostPreview.astro";
+import ReadingSidebar from "../../components/ReadingSidebar.astro";
 import { getUpdates } from "../../lib/updates";
 const updates = await getUpdates();
 ---
 
-<Base title="Updates" description="News, perspectives and progress from Aulvero." active="updates">
-  <div class="wrap page updates-page">
-    <header class="page-head"><h1>Updates</h1><p>Project news and notes on model development.</p></header>
-    <div class="updates-grid">{updates.map((update) => <UpdateCard update={update} />)}</div>
+<Base title="Blog" description="News, perspectives and progress from Aulvero." active="updates">
+  <div class="wrap reading-layout">
+    <ReadingSidebar />
+    <div class="article-index">
+      <header class="reading-head"><h1>Blog</h1><p class="reading-lede">Project news and notes on model development.</p></header>
+      <div class="post-list">{updates.map((update) => <PostPreview title={update.data.title} description={update.data.description} category={update.data.category} date={update.data.date} href={`/updates/${update.id}/`} />)}</div>
+    </div>
   </div>
 </Base>

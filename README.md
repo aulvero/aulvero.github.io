@@ -44,10 +44,10 @@ Model shapes and training budgets mirror `configs/*.yaml` in
 
 ## Documentation
 
-The docs at [/docs](https://aulvero.github.io/docs/) are Markdown files in `src/content/docs/`.
+The article index at [/docs](https://aulvero.github.io/docs/) lists guides and blog posts. Guides are Markdown files in `src/content/docs/`; the introduction is available at `/docs/introduction/`.
 Each file has a `title`, `description`, `order` (position in the sidebar) and `section`
 (sidebar group). To add a page, create a new `.md` file there. It gets a URL, a sidebar
-entry, an "On this page" list and previous/next links automatically.
+entry, a left-hand table of contents and previous/next article links automatically. Guides and blog posts share the same reading layout.
 
 ## Publishing an update
 
@@ -75,10 +75,10 @@ announce models or claim measured results.
 src/
   data/models.ts        shared model registry
   content/docs/*.md     documentation pages (/docs)
-  content/updates/*.md  news and perspectives (/updates)
+  content/updates/*.md  blog posts (/updates)
   lib/models.ts         formatting + derived values
   layouts/Base.astro    <head>, header, footer
-  components/           Header, Footer, SocialLinks, UpdateCard, Status
+  components/           Header, Footer, SocialLinks, PostPreview, ReadingSidebar, TrainingSlideshow, Status
   pages/                index, models/index, models/[id], comparison, updates, docs/[...slug], 404
   styles/global.css     design tokens + all styles (light/dark)
 public/                 favicon, robots.txt

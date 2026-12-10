@@ -1,0 +1,63 @@
+---
+import type { MarkdownHeading } from "astro";
+import Base from "./Base.astro";
+import ReadingSidebar from "../components/ReadingSidebar.astro";
+import { formatDate } from "../lib/updates";
+
+interface Props {
+  title: string;
+  description: string;
+  category: string;
+  date?: Date;
+  headings: MarkdownHeading[];
+  active?: "docs" | "updates";
+  editUrl?: string;
+  previous?: { title: string; href: string };
+  next?: { title: string; href: string };
+}
+const { title, description, category, date, headings, active = "docs", editUrl, previous, next } = Astro.props;
+---
+
+<Base title={title} description={description} active={active}>
+  <div class="wrap reading-layout">
+    <ReadingSidebar headings={headings} />
+    <article class="reading-article">
+      <header class="reading-head">
+        <a class="breadcrumb" href="/docs/">← All articles</a>
+        <p class="article-category">{category}</p>
+        <h1>{title}</h1>
+        <p class="reading-lede">{description}</p>
+        <div class="article-byline"><span>Aulvero</span>{date && <time datetime={date.toISOString()}>{formatDate(date)}</time>}</div>
+      </header>
+      <div class="prose"><slot /></div>
+      <footer class="reading-foot">
+        {editUrl && <a class="docs-edit" href={editUrl}>Edit this article on GitHub</a>}
+        <nav class="docs-pager" aria-label="Previous and next articles">
+          {previous ? <a href={previous.href}><span>Previous article</span><b>{previous.title}</b></a> : <span></span>}
+          {next ? <a class="next" href={next.href}><span>Next article</span><b>{next.title}</b></a> : <span></span>}
+        </nav>
+      </footer>
+    </article>
+  </div>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLPreElement>(".prose pre").forEach((pre) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "copy-btn";
+    button.textContent = "Copy";
+    button.setAttribute("aria-label", "Copy code");
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(pre.querySelector("code")?.textContent ?? pre.textContent ?? "");
+        button.textContent = "Copied";
+        setTimeout(() => { button.textContent = "Copy"; }, 1400);
+      } catch { button.textContent = "Try again"; }
+    });
+    const wrapper = document.createElement("div");
+    wrapper.className = "prose-code";
+    pre.replaceWith(wrapper);
+    wrapper.append(pre, button);
+  });
+</script>

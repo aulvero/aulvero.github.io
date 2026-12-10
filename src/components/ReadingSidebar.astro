@@ -1,0 +1,63 @@
+---
+import type { MarkdownHeading } from "astro";
+import { docHref, getDocs, groupDocs } from "../lib/docs";
+import { getUpdates } from "../lib/updates";
+
+interface Props { headings?: MarkdownHeading[] }
+const { headings = [] } = Astro.props;
+const [docs, updates] = await Promise.all([getDocs(), getUpdates()]);
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const currentPath = Astro.url.pathname.replace(/\/$/, "");
+const groups = [
+  ...groupDocs(docs).map(([title, entries]) => ({ title, links: entries.map((doc) => ({ title: doc.data.title, href: docHref(doc) })) })),
+  { title: "Blog", links: updates.map((update) => ({ title: update.data.title, href: `/updates/${update.id}/` })) },
+];
+---
+
+<aside class="reading-sidebar" aria-label="Article navigation">
+  <details class="reading-menu" open>
+    <summary>Contents <span aria-hidden="true">⌄</span></summary>
+    <div class="reading-menu-body">
+      <a class="reading-all" href="/docs/" aria-current={currentPath === "/docs" ? "page" : undefined}>All articles</a>
+      {toc.length > 0 && <nav class="reading-toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>{toc.map((heading) => <li class:list={{ nested: heading.depth === 3 }}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
+      </nav>}
+      <nav class="reading-browse" aria-label="Browse articles">
+        {groups.map((group) => <div class="reading-group">
+          <h2>{group.title}</h2>
+          <ul>{group.links.map((link) => <li><a href={link.href} aria-current={currentPath === link.href.replace(/\/$/, "") ? "page" : undefined}>{link.title}</a></li>)}</ul>
+        </div>)}
+      </nav>
+    </div>
+  </details>
+</aside>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>(".reading-menu");
+  const desktop = matchMedia("(min-width: 900px)");
+  const syncMenu = () => { if (menu) menu.open = desktop.matches; };
+  syncMenu();
+  desktop.addEventListener("change", syncMenu);
+  menu?.querySelector("summary")?.addEventListener("click", (event) => {
+    if (desktop.matches) event.preventDefault();
+  });
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".reading-toc a"));
+  const targets = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1)))).filter((el): el is HTMLElement => !!el);
+  if (targets.length && "IntersectionObserver" in window) {
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.isIntersecting ? visible.add(entry.target.id) : visible.delete(entry.target.id));
+      const current = targets.find((target) => visible.has(target.id));
+      if (!current) return;
+      links.forEach((link) => {
+        if (link.hash === `#${current.id}`) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }, { rootMargin: "-100px 0px -60% 0px" });
+    targets.forEach((target) => observer.observe(target));
+  }
+  links.forEach((link) => link.addEventListener("click", () => {
+    if (!desktop.matches && menu) menu.open = false;
+  }));
+</script>

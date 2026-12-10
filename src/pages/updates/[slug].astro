@@ -1,24 +1,28 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
-import Base from "../../layouts/Base.astro";
-import { getUpdates, formatDate } from "../../lib/updates";
+import Article from "../../layouts/Article.astro";
+import { getUpdates } from "../../lib/updates";
 export async function getStaticPaths() {
   return (await getUpdates()).map((update) => ({ params: { slug: update.id }, props: { update } }));
 }
 interface Props { update: CollectionEntry<"updates"> }
 const { update } = Astro.props;
-const { Content } = await render(update);
+const { Content, headings } = await render(update);
+const updates = await getUpdates();
+const index = updates.findIndex((entry) => entry.id === update.id);
+const previous = updates[index - 1];
+const next = updates[index + 1];
 ---
 
-<Base title={update.data.title} description={update.data.description} active="updates">
-  <article class="wrap page update-article">
-    <header class="page-head">
-      <a class="breadcrumb" href="/updates/">All updates</a>
-      <div class="update-meta"><span>{update.data.category}</span><time datetime={update.data.date.toISOString()}>{formatDate(update.data.date)}</time></div>
-      <h1>{update.data.title}</h1>
-      <p>{update.data.description}</p>
-    </header>
-    <div class="prose"><Content /></div>
-    <footer class="article-footer"><span>Aulvero</span><a href="/updates/">More from Aulvero</a></footer>
-  </article>
-</Base>
+<Article
+  title={update.data.title}
+  description={update.data.description}
+  category={update.data.category}
+  date={update.data.date}
+  headings={headings}
+  active="updates"
+  previous={previous && { title: previous.data.title, href: `/updates/${previous.id}/` }}
+  next={next && { title: next.data.title, href: `/updates/${next.id}/` }}
+>
+  <Content />
+</Article>

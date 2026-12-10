@@ -101,6 +101,18 @@ const { stages } = Astro.props;
       next.addEventListener("click", () => show(current + 1));
       this.querySelector(".slide-close")!.addEventListener("click", () => dialog.close());
       dialog.addEventListener("keydown", (event) => {
+        if (event.key === "Tab") {
+          const controls = Array.from(dialog.querySelectorAll<HTMLButtonElement>("button"));
+          const first = controls[0];
+          const last = controls[controls.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
           event.preventDefault();
           show(current + (event.key === "ArrowLeft" ? -1 : 1));

@@ -1,0 +1,20 @@
+---
+import { formatDate } from "../lib/updates";
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  category: string;
+  date?: Date;
+}
+const { title, description, href, category, date } = Astro.props;
+---
+
+<article class="post-preview">
+  <a href={href}>
+    <div class="post-meta"><span>{category}</span>{date && <time datetime={date.toISOString()}>{formatDate(date)}</time>}</div>
+    <h3>{title}</h3>
+    <p>{description}</p>
+    <span class="post-read">Read article <span aria-hidden="true">→</span></span>
+  </a>
+</article>

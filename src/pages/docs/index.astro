@@ -1,0 +1,32 @@
+---
+import Base from "../../layouts/Base.astro";
+import ReadingSidebar from "../../components/ReadingSidebar.astro";
+import PostPreview from "../../components/PostPreview.astro";
+import { docHref, getDocs } from "../../lib/docs";
+import { getUpdates } from "../../lib/updates";
+const [docs, updates] = await Promise.all([getDocs(), getUpdates()]);
+---
+
+<Base title="Docs & articles" description="Guides to Aulvero’s models and training code, alongside posts from the project." active="docs">
+  <div class="wrap reading-layout">
+    <ReadingSidebar />
+    <div class="article-index">
+      <header class="reading-head">
+        <h1>Docs & articles</h1>
+        <p class="reading-lede">Read about the models, explore the training code, and follow the project.</p>
+      </header>
+      <section class="post-section" aria-labelledby="blog-title">
+        <h2 id="blog-title">From the blog</h2>
+        <div class="post-list">
+          {updates.map((update) => <PostPreview title={update.data.title} description={update.data.description} category={update.data.category} date={update.data.date} href={`/updates/${update.id}/`} />)}
+        </div>
+      </section>
+      <section class="post-section" aria-labelledby="guides-title">
+        <h2 id="guides-title">Guides</h2>
+        <div class="post-list">
+          {docs.map((doc) => <PostPreview title={doc.data.title} description={doc.data.description} category={doc.data.section} href={docHref(doc)} />)}
+        </div>
+      </section>
+    </div>
+  </div>
+</Base>

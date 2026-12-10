@@ -6,7 +6,7 @@ import { getDocs, type Doc } from "../../lib/docs";
 export async function getStaticPaths() {
   const docs = await getDocs();
   return docs.map((doc) => ({
-    params: { slug: doc.id === "index" ? undefined : doc.id },
+    params: { slug: doc.id === "index" ? "introduction" : doc.id },
     props: { doc },
   }));
 }
