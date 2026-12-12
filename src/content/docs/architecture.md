@@ -1,7 +1,7 @@
 ---
 title: Architecture
 description: The transformer design and example configuration in the training code.
-order: 2
+order: 4
 section: Models
 ---
 

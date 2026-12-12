@@ -35,6 +35,16 @@ const updates = (await getUpdates()).slice(0, 2);
       <p class="note"><a href="/comparison/">Compare model specifications and evaluation status</a></p>
     </section>
 
+    <section class="home-agent" aria-labelledby="agent-title">
+      <div>
+        <h2 id="agent-title">Run them on your computer</h2>
+        <p>Aulvero is a small assistant that runs the models locally. It checks facts against Wikipedia and leaves maths to a calculator. Its harness, everything around the model, improves itself every night.</p>
+        <pre><code>curl -fsSL https://raw.githubusercontent.com/aulvero/aulvero-agent/main/install.sh | bash</code></pre>
+        <div class="hero-actions"><a class="btn" href="/docs/agent/">Get the agent</a><a class="text-link" href="/docs/harness/">How the harness works</a></div>
+      </div>
+      <a href="/docs/harness/" aria-label="How the harness works"><img src="/images/harness.svg" width="1600" height="900" loading="lazy" alt="Diagram of the Aulvero harness: a 500M model surrounded by middleware, skills, and prompt and knobs, inside CAM's nightly loop of probe, propose, compose, gate and reflect." /></a>
+    </section>
+
     <section class="home-resources" aria-labelledby="resources-title">
       <h2 id="resources-title">Code & documentation</h2>
       <div class="resource-links">

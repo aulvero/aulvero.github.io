@@ -113,6 +113,12 @@ p { margin: 0 0 1em; }
 .home-model > .text-link { font-size: 0.875rem; }
 .home-models .note { margin-top: 32px; }
 .home-resources { padding: 40px 0; border-top: 1px solid var(--rule); }
+.home-agent { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: center; padding: 48px 0; border-top: 1px solid var(--rule); }
+.home-agent h2 { font-size: 1.75rem; letter-spacing: -0.035em; }
+.home-agent p { color: var(--ink-2); margin: 12px 0 0; max-width: 46ch; }
+.home-agent pre { margin: 20px 0 0; padding: 14px 16px; overflow-x: auto; background: var(--code-bg); color: var(--code-ink); border-radius: 10px; font: 0.8125rem/1.5 var(--mono); }
+.home-agent .hero-actions { margin-top: 20px; }
+.home-agent img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--rule); }
 .home-resources > h2, .home-shell .section-heading h2 { font-size: 1.75rem; letter-spacing: -0.035em; }
 .resource-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 28px; }
 .resource-links > a { text-decoration: none; min-width: 0; }
@@ -203,6 +209,7 @@ thead { background: var(--paper-2); }
 .footer-main nav a { font-size: 0.875rem; text-decoration: none; }
 .footer-main > .social-links { justify-self: end; flex-direction: column; align-items: start; }
 @media (max-width: 960px) {
+  .home-agent { grid-template-columns: 1fr; gap: 28px; }
   .site-header { top: 10px; margin: 10px 16px 0; }
   .header-inner { flex-wrap: wrap; gap: 12px; padding: 12px 16px; }
   .header-actions { margin-left: auto; gap: 14px; }
@@ -323,6 +330,9 @@ thead { background: var(--paper-2); }
   background: var(--paper-2); border: 1px solid var(--rule);
   padding: 0.08em 0.36em; border-radius: 3px; white-space: normal; overflow-wrap: anywhere;
 }
+.prose figure { margin: 1.6em 0; }
+.prose figure img, .prose img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--rule); }
+.prose figcaption { margin-top: 10px; color: var(--ink-2); font-size: 0.875rem; line-height: 1.5; }
 .prose .table-wrap { overflow-x: auto; border-top: 2px solid var(--rule-strong); }
 .prose table { width: 100%; border-collapse: collapse; font-size: 0.9rem; line-height: 1.5; }
 .prose th {

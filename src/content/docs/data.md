@@ -1,7 +1,7 @@
 ---
 title: Data
 description: The pre-training data recipes, how data is prepared, and the fine-tuning data format.
-order: 3
+order: 5
 section: Training
 ---
 

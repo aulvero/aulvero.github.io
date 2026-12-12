@@ -1,7 +1,7 @@
 ---
 title: Training
 description: Configs, pre-training, fine-tuning, sampling and exporting a model to Hugging Face.
-order: 4
+order: 6
 section: Training
 ---
 

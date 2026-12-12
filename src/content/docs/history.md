@@ -1,7 +1,7 @@
 ---
 title: History
 description: How the earlier Elan, Luciole and Carnot families became one lineup.
-order: 5
+order: 7
 section: About
 ---
 

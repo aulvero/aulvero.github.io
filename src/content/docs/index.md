@@ -19,6 +19,7 @@ Model cards are on [Models](/models/). Compare their specifications on [Comparis
 
 | Repository | What it holds |
 |---|---|
+| [aulvero-agent](https://github.com/aulvero/aulvero-agent) | The assistant that runs the models on your computer ([install it](/docs/agent/)) |
 | [aulvero-train](https://github.com/aulvero/aulvero-train) | Pre-training and fine-tuning code, model configs, data recipes |
 | [aulvero.github.io](https://github.com/aulvero/aulvero.github.io) | This website and these docs |
 | [huggingface.co/Aulvero](https://huggingface.co/Aulvero) | Future model releases |
